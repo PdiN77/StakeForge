@@ -2,17 +2,9 @@ node_modules
 dist
 coverage
 data
-docs/screenshots
-docs/mapa-tecnico-bet-analytix.md
 .impeccable
 .claude
 playwright-report
 test-results
 package-lock.json
 apps/api/drizzle
-PRODUCT.md
-DESIGN.md
-
-e2e/.auth
-
-docs/test-output

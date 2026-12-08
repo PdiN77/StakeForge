@@ -223,8 +223,12 @@ function applyModifiers(raw: Decimal, bet: CalcBet): Decimal {
   const basis = a?.commissionBasis;
   if (p.gt(0) && (a?.commissionAmount != null || basis)) {
     if (bet.status === 'won' || bet.status === 'cashout') {
-      const base = basis === 'stake' ? new Decimal(betExposure(bet)) :
-        basis === 'return' ? p.plus(betExposure(bet)) : p;
+      const base =
+        basis === 'stake'
+          ? new Decimal(betExposure(bet))
+          : basis === 'return'
+            ? p.plus(betExposure(bet))
+            : p;
       p = p.minus(a?.commissionAmount ?? base.mul(c).div(100));
     }
   } else if (c > 0 && p.gt(0)) {
@@ -245,7 +249,8 @@ export function betPotential(
     const gross = evaluateSystem(bet.selections, bet.systemSizes, bet.stake).maxReturn;
     return { profit: toNum(new Decimal(gross).minus(bet.stake)), gross };
   }
-  const profit = (bet.adjustments?.side === 'lay' ? bet.stake : potentialProfit(bet.stake, bet.odds)) +
+  const profit =
+    (bet.adjustments?.side === 'lay' ? bet.stake : potentialProfit(bet.stake, bet.odds)) +
     (bet.adjustments?.winBonus ?? 0);
   return { profit, gross: toNum(new Decimal(bet.stake).plus(profit)) };
 }
@@ -288,10 +293,7 @@ export function betProfit(bet: CalcBet): number {
   switch (bet.status) {
     case 'won':
       raw =
-        bet.type === 'single' &&
-        bet.adjustments?.side !== 'lay' &&
-        eachWay != null &&
-        winBonus <= 0
+        bet.type === 'single' && bet.adjustments?.side !== 'lay' && eachWay != null && winBonus <= 0
           ? new Decimal(eachWay).minus(stake)
           : gain;
       break;
@@ -313,10 +315,17 @@ export function betProfit(bet: CalcBet): number {
 /** Comissão monetária observada: diferença entre o lucro bruto e o líquido. */
 export function betCommission(bet: CalcBet, profit = betProfit(bet)): number {
   return bet.commission || bet.adjustments?.commissionAmount
-    ? toNum(new Decimal(betProfit({
-        ...bet, commission: 0,
-        adjustments: bet.adjustments ? { ...bet.adjustments, commissionAmount: undefined } : null,
-      })).minus(profit))
+    ? toNum(
+        new Decimal(
+          betProfit({
+            ...bet,
+            commission: 0,
+            adjustments: bet.adjustments
+              ? { ...bet.adjustments, commissionAmount: undefined }
+              : null,
+          }),
+        ).minus(profit),
+      )
     : 0;
 }
 
@@ -324,7 +333,9 @@ export function betCommission(bet: CalcBet, profit = betProfit(bet)): number {
 export function profitAtClosing(bet: CalcBet, profit = betProfit(bet)): number {
   if (!bet.closingOdds || bet.closingOdds <= 1) return profit;
   const closing = betProfit({
-    ...bet, odds: bet.closingOdds, commission: 0,
+    ...bet,
+    odds: bet.closingOdds,
+    commission: 0,
     adjustments: bet.adjustments ? { ...bet.adjustments, commissionAmount: undefined } : null,
   });
   return toNum(new Decimal(closing).minus(betCommission(bet, profit)));

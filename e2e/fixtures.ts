@@ -5,6 +5,12 @@ import {
   type Locator,
   type Page,
 } from '@playwright/test';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+export const screenshotsDir = process.env.E2E_SCREENSHOTS_DIR
+  ? resolve(process.env.E2E_SCREENSHOTS_DIR)
+  : fileURLToPath(new URL('../test-results/screenshots', import.meta.url));
 
 /** "Agora" fixo do navegador nos testes que dependem de data (meio-dia em São Paulo). */
 export const NOW = '2026-06-15T15:00:00.000Z';

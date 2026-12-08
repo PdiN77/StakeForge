@@ -134,10 +134,14 @@ function percentile(sorted: number[], p: number): number {
 function applyRule(rule: StakeRule, last: number, base: number): number {
   const from = rule.base === 'last' ? last : base;
   switch (rule.op) {
-    case 'mul': return from * rule.value;
-    case 'div': return rule.value === 0 ? from : from / rule.value;
-    case 'sub': return from - rule.value;
-    case 'add': return from + rule.value;
+    case 'mul':
+      return from * rule.value;
+    case 'div':
+      return rule.value === 0 ? from : from / rule.value;
+    case 'sub':
+      return from - rule.value;
+    case 'add':
+      return from + rule.value;
   }
 }
 
@@ -198,8 +202,10 @@ export function simulate(config: OptimizerConfig): OptimizerResult {
         const odds = oddsSpread ? src.odds + rand() * oddsSpread : src.odds;
         factor = rand() < src.winRate ? odds - 1 : -1;
       } else {
-        const o = src.outcomes[src.replay ? i : Math.floor(rand() * src.outcomes.length)] ??
-          { odds: 1, factor: 0 };
+        const o = src.outcomes[src.replay ? i : Math.floor(rand() * src.outcomes.length)] ?? {
+          odds: 1,
+          factor: 0,
+        };
         factor = o.factor;
       }
 

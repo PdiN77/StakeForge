@@ -324,9 +324,11 @@ export function computeStatsFromEvaluated<B extends CalcBet>(
     }
     if (b.probability != null && b.probability > 0) {
       const probability = b.probability / 100;
-      expected.add(b.adjustments?.side === 'lay'
-        ? b.stake * probability - exposure * (1 - probability)
-        : b.stake * (probability * b.odds - 1));
+      expected.add(
+        b.adjustments?.side === 'lay'
+          ? b.stake * probability - exposure * (1 - probability)
+          : b.stake * (probability * b.odds - 1),
+      );
     }
   }
 

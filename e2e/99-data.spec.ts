@@ -1,17 +1,13 @@
 import { mkdirSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
 import type { Page } from '@playwright/test';
-import { Api, BASE_SETTINGS, dialog, expect, open, test, toast } from './fixtures';
+import { Api, BASE_SETTINGS, dialog, expect, open, screenshotsDir, test, toast } from './fixtures';
 
 /**
  * Backup, apagar tudo e restaurar. É o ÚLTIMO arquivo da suíte (prefixo 99) porque apaga o banco
  * inteiro; os testes rodam em série e o último devolve os dados de demonstração e as preferências,
  * para o projeto "mobile" (que roda depois) encontrar tudo no lugar.
  */
-const SHOTS = process.env.E2E_SCREENSHOTS_DIR
-  ? resolve(process.env.E2E_SCREENSHOTS_DIR)
-  : resolve(dirname(fileURLToPath(import.meta.url)), '..', 'docs', 'screenshots');
 const ready = '[data-testid="set-language"]';
 
 let jsonBackup = '';
@@ -133,10 +129,10 @@ test.describe('Dados: backup, apagar tudo e restaurar', () => {
     await expect(page.getByText('Crie o seu primeiro bankroll')).toBeVisible();
     await expect(page.locator('[data-testid^="bankroll-card-"]')).toHaveCount(0);
     await expect(page.getByTestId('sidebar').getByTestId('nav-pinned')).toHaveCount(0);
-    mkdirSync(SHOTS, { recursive: true });
+    mkdirSync(screenshotsDir, { recursive: true });
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({
-      path: resolve(SHOTS, 'empty-state-bankrolls-dark-1440.png'),
+      path: resolve(screenshotsDir, 'empty-state-bankrolls-dark-1440.png'),
       fullPage: true,
       animations: 'disabled',
     });
@@ -145,7 +141,7 @@ test.describe('Dados: backup, apagar tudo e restaurar', () => {
     await expect(page.getByText('Crie o seu primeiro bankroll')).toBeVisible();
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({
-      path: resolve(SHOTS, 'empty-state-bankrolls-light-1440.png'),
+      path: resolve(screenshotsDir, 'empty-state-bankrolls-light-1440.png'),
       fullPage: true,
       animations: 'disabled',
     });

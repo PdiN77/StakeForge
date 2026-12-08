@@ -1,6 +1,5 @@
 import { existsSync, mkdirSync, statSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { resolve } from 'node:path';
 import type { Page } from '@playwright/test';
 import {
   Api,
@@ -9,20 +8,18 @@ import {
   expect,
   mainRoutes,
   open,
+  screenshotsDir,
   test,
   uid,
   startSelection,
 } from './fixtures';
 
 /**
- * Gera docs/screenshots/*.png: todas as telas principais e os estados-chave, nos dois temas,
+ * Gera capturas em test-results/screenshots/: todas as telas principais e os estados-chave, nos dois temas,
  * em 1440 px (página inteira) e as telas principais em 390 px.
  * Nome: <tela>-<tema>-<largura>.png, ex.: bankroll-detail-dark-1440.png.
  * (O estado vazio da lista de bankrolls é capturado em 99-data.spec.ts, depois de apagar tudo.)
  */
-const OUT = process.env.E2E_SCREENSHOTS_DIR
-  ? resolve(process.env.E2E_SCREENSHOTS_DIR)
-  : resolve(dirname(fileURLToPath(import.meta.url)), '..', 'docs', 'screenshots');
 const THEMES = ['dark', 'light'] as const;
 
 let bankrollId = 0;
@@ -39,7 +36,7 @@ async function settle(page: Page) {
 }
 async function shot(page: Page, name: string, fullPage = true) {
   await settle(page);
-  const path = resolve(OUT, `${name}.png`);
+  const path = resolve(screenshotsDir, `${name}.png`);
   await page.screenshot({ path, fullPage, animations: 'disabled' });
   expect(existsSync(path), path).toBe(true);
   expect(statSync(path).size, `${name}.png não pode ser vazio`).toBeGreaterThan(5_000);
@@ -49,7 +46,7 @@ test.describe('Screenshots', () => {
   test.describe.configure({ timeout: 180_000 });
 
   test.beforeAll(async ({ request }) => {
-    mkdirSync(OUT, { recursive: true });
+    mkdirSync(screenshotsDir, { recursive: true });
     const api = new Api(request);
     const a = await api.firstBankroll('Futebol Valor');
     const b = await api.firstBankroll('NBA & Tênis');
