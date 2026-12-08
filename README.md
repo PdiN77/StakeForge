@@ -1,29 +1,41 @@
 # StakeForge
 
-O StakeForge organiza seu histórico de apostas esportivas em um só lugar. Você pode separar estratégias por bankroll, registrar apostas e acompanhar o desempenho sem depender de planilhas ou de uma conta online.
+Gestão e análise de apostas esportivas, 100 % local: bankrolls, apostas (simples, múltiplas e sistemas), estatísticas, Analyzer, Optimizer, balanços, valores progressivos, calculadoras e uma API REST para integrar com outros sistemas.
 
-## O que dá para fazer
+Sem login, sem conta, sem assinatura, sem anúncios e sem nenhum serviço online: os dados ficam em um arquivo SQLite na sua máquina (`./data/stakeforge.db`).
 
-- **Gerenciar bankrolls:** acompanhe capital, lucro e ROI de cada banca ou reúna várias em um balanço.
-- **Registrar apostas:** adicione e edite apostas simples, múltiplas e de sistema. Registre os resultados para manter o histórico atualizado.
-- **Analisar resultados:** filtre as apostas e compare o desempenho por período, esporte, competição, casa de apostas e outros critérios.
-- **Simular estratégias:** use o Optimizer para testar estratégias de valor apostado sobre o histórico de uma banca ou dados simulados.
-- **Planejar valores progressivos:** defina um valor inicial, uma meta e o número de etapas para visualizar a progressão.
-- **Importar e exportar dados:** use CSV ou Excel para movimentar o histórico de apostas. O app também oferece calculadoras de odds, retorno e distribuição de valores.
+## Como rodar
 
-O StakeForge registra e analisa apostas; não envia apostas a casas de apostas. Simulações não garantem resultados futuros.
-
-## Instalar e abrir
-
-Baixe ou clone este repositório. Na pasta do projeto, com Node.js 22 ou 24 instalado, execute:
+Baixe ou clone o repositório. Na pasta do projeto, com Node.js 22 ou 24:
 
 ```bash
 npm ci --omit=dev
 npm start
 ```
 
-Abra [http://localhost:4317](http://localhost:4317) no mesmo computador. A interface e o servidor já vêm compilados. O GitHub distribui os arquivos; o aplicativo roda na sua máquina.
+Abra [localhost:4317](http://localhost:4317). Esta versão já vem compilada; não é necessário rodar um build. A porta e o caminho do banco podem ser alterados com `PORT` e `DB_PATH` no ambiente ou em um arquivo `.env`.
 
-## Dados e backup
 
-O banco SQLite fica em `data/stakeforge.db` por padrão. Faça cópias em **Configurações → Dados e backup**. Para mudar a porta ou o caminho do banco, defina `PORT` ou `DB_PATH` no ambiente ou em um arquivo `.env` na pasta do projeto.
+## Telas
+
+- **Bankrolls:** cards com ROI e progressão, arquivar, duplicar, excluir.
+- **Detalhe do bankroll:** KPIs, gráfico de lucro/capital, apostas agrupadas por mês, liquidar rápido na linha, edição em massa, filtros, estatísticas, calendário, depósitos e retiradas, importar/exportar CSV e Excel, exportar imagem.
+- **Analyzer:** KPIs e tabelas por status, formato, faixas de valor/odd/EV, período, esporte, competição, tipster, casa, categoria, tipo e mercado. Tabelas ordenáveis e exportáveis.
+- **Optimizer:** simulação Monte Carlo de estratégias de stake (Flat, Martingale, D'Alembert, Custom %, Kelly), com semente para reproduzir.
+- **Balanços:** consolida vários bankrolls, com conversão manual de moedas.
+- **Configuração:** casas, tipsters, categorias, competições, tipos de aposta, esportes e métodos.
+- **Valores progressivos** e **Calculadoras** (dutching, surebet, distribuição, cobertura ao vivo, probabilidades, lucro desejado, ROI, valor %, payout, Kelly, conversor de odds).
+- **Configurações:** idioma (PT-BR/EN), fuso, formato de odds, moeda, tema, chaves de API, webhooks, backup e restauração.
+
+Atalhos no detalhe do bankroll: `N` nova aposta, `F` filtros, `E` estatísticas, `C` calendário.
+
+## API
+
+- Base: `http://localhost:4317/api/v1`
+- Swagger: `http://localhost:4317/api/docs` · OpenAPI: `http://localhost:4317/api/openapi.json`
+- Da própria máquina não precisa de chave; de fora, `X-API-Key` (crie em Configurações).
+- Exemplos com `curl` e o cliente TypeScript
+
+## Backup
+
+Em Configurações → Dados e backup: baixar/restaurar em JSON ou o próprio arquivo `.db`. Também basta copiar `data/stakeforge.db` com o servidor parado.
