@@ -1,6 +1,5 @@
 * text=auto eol=lf
-*.png binary
-*.woff binary
 *.woff2 binary
-*.db binary
-*.xlsx binary
+public/assets/** -diff linguist-generated=true
+public/sw.js -diff linguist-generated=true
+server.mjs -diff linguist-generated=true

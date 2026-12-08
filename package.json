@@ -2,40 +2,25 @@
   "name": "stakeforge",
   "version": "1.0.0",
   "private": true,
-  "description": "StakeForge — gestão e análise local de apostas esportivas",
   "type": "module",
-  "workspaces": [
-    "packages/*",
-    "apps/*"
-  ],
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "scripts": {
-    "dev": "concurrently -n api,web -c green,cyan \"npm run dev -w @stakeforge/api\" \"npm run dev -w @stakeforge/web\"",
-    "build": "npm run build -w @stakeforge/core && npm run build -w @stakeforge/client && npm run build -w @stakeforge/api && npm run build -w @stakeforge/web",
-    "start": "npm run build && node apps/api/dist/server.js",
-    "serve": "node apps/api/dist/server.js",
-    "seed:demo": "npm run seed:demo -w @stakeforge/api",
-    "seed:reset": "npm run seed:reset -w @stakeforge/api",
-    "test": "npm run lint && npm run typecheck && npm run test:unit && npm run test:api",
-    "test:unit": "npm run test -w @stakeforge/core",
-    "test:api": "npm run test -w @stakeforge/api",
-    "test:e2e": "playwright test",
-    "typecheck": "npm run typecheck --workspaces --if-present",
-    "lint": "eslint . && prettier --check .",
-    "format": "prettier --write ."
+    "start": "node server.mjs"
   },
-  "devDependencies": {
-    "@playwright/test": "^1.49.0",
-    "@axe-core/playwright": "^4.10.0",
-    "@eslint/js": "^9.15.0",
-    "concurrently": "^9.1.0",
-    "eslint": "^9.15.0",
-    "eslint-plugin-react-hooks": "^5.0.0",
-    "globals": "^15.12.0",
-    "prettier": "^3.4.0",
-    "typescript": "^5.7.0",
-    "typescript-eslint": "^8.15.0"
+  "dependencies": {
+    "@fastify/cors": "10.1.0",
+    "@fastify/static": "8.3.0",
+    "@fastify/swagger": "9.9.6",
+    "@fastify/swagger-ui": "5.2.6",
+    "better-sqlite3": "12.11.1",
+    "decimal.js": "10.6.0",
+    "dotenv": "16.6.1",
+    "drizzle-orm": "0.38.4",
+    "exceljs": "4.4.0",
+    "fastify": "5.12.8",
+    "fastify-type-provider-zod": "4.0.2",
+    "zod": "3.25.76"
   }
 }
