@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 244 246 250;
+  --rail: 255 255 255;
+  --panel: 255 255 255;
+  --raised: 236 240 247;
+  --line: 217 223 234;
+  --fg: 17 24 39;
+  --mute: 84 95 118;
+  /* pos e warn precisam de 4,5:1 também sobre o próprio fundo tingido (bg-pos/10, bg-warn/10). */
+  --pos: 22 101 52;
+  --neg: 190 30 30;
+  --accent: 37 99 235;
+  --accent-hover: 29 78 216;
+  --accent-fg: 255 255 255;
+  --link: 29 78 216;
+  --warn: 133 77 14;
+  color-scheme: light;
+}
+.dark {
+  --bg: 2 6 23;
+  --rail: 15 23 42;
+  --panel: 15 23 42;
+  --raised: 30 41 59;
+  --line: 36 48 68;
+  --fg: 226 232 240;
+  --mute: 148 163 184;
+  --pos: 52 211 153;
+  --neg: 251 113 133;
+  --accent: 37 99 235;
+  --accent-hover: 29 78 216;
+  --accent-fg: 255 255 255;
+  --link: 125 176 255;
+  --warn: 245 190 80;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    font-family: Poppins, system-ui, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-bg text-fg text-sm;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum';
+  }
+  ::selection {
+    background: rgb(var(--accent) / 0.4);
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--line)) transparent;
+    caret-color: rgb(var(--link));
+  }
+  :focus-visible {
+    outline: 2px solid rgb(var(--link));
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  input[type='number']::-webkit-inner-spin-button {
+    opacity: 0.4;
+  }
+}
+
+@layer components {
+  .bet-drawer-scroll {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+  }
+  .bet-drawer-scroll::-webkit-scrollbar {
+    width: 9px;
+  }
+  .bet-drawer-scroll::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background-color: rgb(var(--line));
+  }
+  .inset-field {
+    @apply relative min-w-0;
+  }
+  .inset-field > label {
+    @apply pointer-events-none absolute left-3 right-8 top-2 z-[1] truncate leading-4;
+  }
+  .inset-field > :is(input, select) {
+    @apply h-[52px] bg-panel;
+    box-shadow: inset 0 0 0 1px rgb(var(--line));
+    border-width: 0;
+    padding: 24px 12px 8px;
+  }
+  .inset-field > select {
+    padding-right: 40px;
+  }
+  .inset-field > :is(input, select):hover:not(:disabled) {
+    box-shadow: inset 0 0 0 1px rgb(var(--mute));
+  }
+  .inset-field > :is(input, select)[aria-invalid='true'] {
+    box-shadow: inset 0 0 0 1px rgb(var(--neg));
+  }
+  .skeleton {
+    @apply rounded-md animate-shimmer;
+    background: linear-gradient(
+      90deg,
+      rgb(var(--raised)) 25%,
+      rgb(var(--line)) 50%,
+      rgb(var(--raised)) 75%
+    );
+    background-size: 200% 100%;
+  }
+  .num {
+    @apply text-right tabular-nums whitespace-nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

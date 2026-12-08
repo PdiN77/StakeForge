@@ -1,0 +1,1 @@
+ALTER TABLE `risings` ADD `goal` real;

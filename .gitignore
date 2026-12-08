@@ -1,0 +1,13 @@
+node_modules/
+dist/
+data/*.db*
+data/backups/
+coverage/
+test-results/
+playwright-report/
+.env
+*.tsbuildinfo
+.impeccable/config.local.json
+.impeccable/mocks/
+.impeccable/review/
+.claude/settings.local.json

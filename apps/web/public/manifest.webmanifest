@@ -1,0 +1,16 @@
+{
+  "name": "StakeForge",
+  "short_name": "StakeForge",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#0b1020",
+  "background_color": "#0b1020",
+  "icons": [{ "src": "/logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }],
+  "shortcuts": [
+    { "name": "Bankrolls", "url": "/bankrolls" },
+    { "name": "Optimizer", "url": "/optimizer" },
+    { "name": "Calculadoras", "url": "/calculator" }
+  ]
+}
